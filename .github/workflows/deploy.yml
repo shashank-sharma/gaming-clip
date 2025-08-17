@@ -1,0 +1,76 @@
+name: Build & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  packages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Compute base and build (Vite)
+        shell: bash
+        env:
+          BASE_OVERRIDE: ${{ vars.PAGES_BASE }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${BASE_OVERRIDE:-}" ]]; then
+            BASE="${BASE_OVERRIDE}"
+          elif [[ -f CNAME ]]; then
+            BASE="/"
+          else
+            REPO_NAME="${GITHUB_REPOSITORY#*/}"
+            if [[ "${REPO_NAME}" == *.github.io ]]; then
+              BASE="/"
+            else
+              BASE="/${REPO_NAME}/"
+            fi
+          fi
+          echo "Building with base=${BASE}"
+          npm run build -- --base "${BASE}"
+
+      - name: Include CNAME in dist if present at repo root
+        if: ${{ hashFiles('CNAME') != '' }}
+        run: cp CNAME dist/CNAME
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

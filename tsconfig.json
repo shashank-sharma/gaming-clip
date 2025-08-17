@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "types": ["svelte"],
+    "moduleResolution": "bundler",
+    "strict": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": ["ESNext", "DOM"]
+  },
+  "include": ["src/**/*", "index.html", "aperture.config.yml", "types/**/*.d.ts"]
+}

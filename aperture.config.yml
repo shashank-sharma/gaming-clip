@@ -1,0 +1,57 @@
+# Gaming Clip – Project Configuration
+# You can later add playlists here for aperture-sync to fetch.
+
+site:
+  title: "Gaming Clip"
+  description: "Short gaming clips and highlights"
+  logo:
+    src: "logo.svg"
+    darkInvert: true
+  loading:
+    portalSrc: "portal.svg"
+  siteName: "Gaming Clip"
+  locale: "en_US"
+  robots: "index,follow"
+  socials:
+    github: "https://github.com/shashank-sharma/gaming-clip"
+    youtube: "https://youtube.com/@ShashankSharma98"
+    links:
+      - { label: "Website", href: "https://shashanksharma.xyz" }
+
+playlists:
+  - tag: "dota"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHTJJFwQ_K7WbRHE0Xy4h2eB"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "deadlock"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHSpIoOU6dErPWG0P6zlr2zy"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "valorant"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHRwaGHJ8Pirc4hiYMaL2p_h"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "gta-v"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHSemXUlvrAI0sOVAEE5QMNA"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "misc"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHRLMyly6_dzcdWS3GdOsddC"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "counter-strike"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHTL6VsM2wLlNC0O6VwFD5-9"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "apex-legends"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHSTyzGtGBjhVQMQsDSsYPPg"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "elden-ring"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHSb7D9moikGh9g3iyeMKHfv"
+    outDir: "public/media/yt"
+    forceUpdate: false
+  - tag: "minecraft"
+    playlist: "https://www.youtube.com/playlist?list=PLDAx7iV7BvHQvyHO56TN8BLZtJ7M_hzd2"
+    outDir: "public/media/yt"
+    forceUpdate: false
