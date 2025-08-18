@@ -9,6 +9,8 @@ site:
     darkInvert: true
   loading:
     portalSrc: "portal.svg"
+    overlayHideDelayMs: 1200
+    overlayFadeDurationMs: 500
   siteName: "Gaming Clip"
   locale: "en_US"
   robots: "index,follow"
